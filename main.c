@@ -134,6 +134,31 @@ void buildPolygonWithScanline(struct Grid *grid)
     printGrid(grid);
 }
 
+
+void showDiamondDemo(struct Grid *grid)
+{
+    struct Point vertices[4] = {
+        {20, 3},
+        {28, 10},
+        {20, 17},
+        {12, 10}
+    };
+    struct Point seed = {20, 10};
+    int filledCount;
+
+    initializeGrid(grid);
+    drawPolygon(grid, vertices, 4);
+
+    filledCount = fillAreaFloodFill(grid, seed, 4);
+
+    printf("\nДемонстрация: ромб с заливкой Flood Fill\n");
+    printf("Вершины ромба: (20,3), (28,10), (20,17), (12,10)\n");
+    printf("Точка-затравка: (20,10)\n");
+    printf("Связность: 4\n");
+    printf("Закрашено пикселей: %d\n", filledCount);
+    printGrid(grid);
+}
+
 int main(void)
 {
     struct Grid grid;
@@ -150,6 +175,7 @@ int main(void)
         printf("4. Scanline Fill\n");
         printf("5. Показать сетку\n");
         printf("6. Сохранить сетку в PGM\n");
+        printf("7. Демонстрация: ромб с заливкой\n");
         printf("0. Выход\n");
 
         printf("Ваш выбор: ");
@@ -179,6 +205,10 @@ int main(void)
 
             case 6:
                 saveToPGM(&grid, "result.pgm");
+                break;
+
+            case 7:
+                showDiamondDemo(&grid);
                 break;
 
             case 0:
